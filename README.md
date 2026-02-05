@@ -2,6 +2,8 @@
 
 This project evaluates the efficiency of academic institutions in Israel using **Data Envelopment Analysis (DEA)**. By comparing multiple universities and colleges across the country, we aim to identify how effectively institutions transform resources (expenses, staff, research funding, etc.) into outcomes (students, research impact, income, alumni success).
 
+![DEA Flow](Images/bar.png)
+
 ## Objectives
 
 - Measure efficiency using DEA models (CRS and VRS)
