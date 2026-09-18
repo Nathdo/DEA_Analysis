@@ -25,6 +25,7 @@ data_2020 = Year(data = data, year = 2020)
 data_2021 = Year(data = data, year = 2021) 
 data_2022 = Year(data = data, year = 2022) 
 data_2023 = Year(data = data, year = 2023) 
+data_2024 = Year(data = data, year = 2024)
 
 #------------------------------------------------------------------------------------------------------------------------------------------
 ## Experience 1 - Student Enrollment Efficiency
@@ -52,7 +53,7 @@ exp1_2020 = Experience1(data = data_2020, marketing_expenses = marketing_expense
 exp1_2021 = Experience1(data = data_2021, marketing_expenses = marketing_expenses, admin_staff = admin_staff, final_institute = final_institute)
 exp1_2022 = Experience1(data = data_2022, marketing_expenses = marketing_expenses, admin_staff = admin_staff, final_institute = final_institute)
 exp1_2023 = Experience1(data = data_2023, marketing_expenses = marketing_expenses, admin_staff = admin_staff, final_institute = final_institute)
-
+exp1_2024 = Experience1(data = data_2024, marketing_expenses = marketing_expenses, admin_staff = admin_staff, final_institute = final_institute)
 
 
 #------------------------------------------------------------------------------------------------------------------------------------------
@@ -86,7 +87,8 @@ exp2_2022 = Experience2(data = data_2022, teaching_reseach_expenses = teaching_r
                         final_institute = final_institute)
 exp2_2023 = Experience2(data = data_2023, teaching_reseach_expenses = teaching_reseach_expenses, senior_staff = senior_staff, mention = mention,
                         final_institute = final_institute)
-
+exp2_2024 = Experience2(data = data_2024, teaching_reseach_expenses = teaching_reseach_expenses, senior_staff = senior_staff, mention = mention, 
+                        final_institute = final_institute)
 
 #------------------------------------------------------------------------------------------------------------------------------------------
 ## Experience 3 - Financial Efficiency
@@ -118,7 +120,8 @@ exp3_2022 = Experience3(data = data_2022, salary_expenses = salary_expenses, adm
                         final_institute = final_institute)
 exp3_2023 = Experience3(data = data_2023, salary_expenses = salary_expenses, admin_staff = admin_staff, income_data = income_data,
                         final_institute = final_institute)
-
+exp3_2024 = Experience3(data = data_2024, salary_expenses = salary_expenses, admin_staff = admin_staff, income_data = income_data, 
+                        final_institute = final_institute)
 #------------------------------------------------------------------------------------------------------------------------------------------
 ## Experience 4 -  Infrastructure Efficiency
 
@@ -135,3 +138,4 @@ exp4_2020 = Experience4(data = data_2020, shetah = shetah, mention = mention, ad
 exp4_2021 = Experience4(data = data_2021, shetah = shetah, mention = mention, admin_staff = admin_staff, final_institute = final_institute)
 exp4_2022 = Experience4(data = data_2022, shetah = shetah, mention = mention, admin_staff = admin_staff, final_institute = final_institute)
 exp4_2023 = Experience4(data = data_2023, shetah = shetah, mention = mention, admin_staff = admin_staff, final_institute = final_institute)
+exp4_2024 = Experience4(data = data_2024, shetah = shetah, mention = mention, admin_staff = admin_staff, final_institute = final_institute)
