@@ -9,7 +9,7 @@ pip install -r ../requirements.txt
 python run_analysis.py
 ```
 
-Output: `results/dea_results.xlsx`, with the three summary tables and the detailed scores by institution.
+Output: `results/dea_results.xlsx`, with the three summary tables and the detailed scores by institution. `results/Analysis_table_updated.docx` holds the same tables in the Word format of the paper.
 
 ## What is computed
 
@@ -34,7 +34,7 @@ An institution is efficient when its score is 1.
 python make_figures.py
 ```
 
-The PNG files are written to `figures/` (generated, not versioned).
+The PNG files are written to `results/figures/` and are stored in Git.
 
 | Folder | Content |
 |---|---|

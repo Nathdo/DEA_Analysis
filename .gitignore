@@ -7,6 +7,3 @@ __pycache__/
 
 # scratch notebooks kept locally only
 analysis_v1/DEA.ipynb
-
-# generated figures
-analysis_v2/figures/

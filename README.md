@@ -52,7 +52,7 @@ python make_figures.py
 | Command | Output |
 |---|---|
 | `python run_analysis.py` | `analysis_v2/results/dea_results.xlsx`: the three summary tables and the scores of each institution |
-| `python make_figures.py` | `analysis_v2/figures/`: about 150 charts, grouped by type |
+| `python make_figures.py` | `analysis_v2/results/figures/`: about 150 charts, grouped by type |
 
 Python 3.10 or newer is recommended. The packages are listed in `requirements.txt` (pandas must be below version 3).
 
@@ -98,7 +98,7 @@ Two time windows are used: **2014 to 2021** and **2016 to 2023**. Data for 2024 
 | `growth_ratios/` | Student and publication ratios |
 | `correlation/` | Correlation matrices of inputs and outputs |
 
-The `figures/` folder is created when you run the script and is not stored in Git. The images on this page are in `docs/images/`.
+All charts are stored in [`analysis_v2/results/figures`](analysis_v2/results/figures). The images on this page are copies kept in `docs/images/`.
 
 ## Method
 
@@ -116,7 +116,7 @@ DEA_Analysis/
 │   ├── run_analysis.py        Result tables
 │   ├── make_figures.py        Charts
 │   ├── dea_pipeline/          Data loading, DEA, summaries, plots
-│   └── results/               dea_results.xlsx
+│   └── results/               dea_results.xlsx, updated Word tables, figures/
 ├── analysis_v1/           Original analysis (scripts, notebooks, stored results)
 ├── docs/                  Process diagram and README images
 └── requirements.txt

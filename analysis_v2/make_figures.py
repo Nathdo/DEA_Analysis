@@ -14,7 +14,7 @@ from dea_pipeline.dea import (
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_DATA = HERE.parent / "data" / "AcaDataSnowSet2025.xlsx"
-DEFAULT_OUTPUT = HERE / "figures"
+DEFAULT_OUTPUT = HERE / "results" / "figures"
 
 
 def slug(text: str) -> str:
