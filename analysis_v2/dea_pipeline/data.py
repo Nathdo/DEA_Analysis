@@ -3,6 +3,7 @@ from pathlib import Path
 import pandas as pd
 
 EXPENSE_CODES = {
+    "Total_Expenses": 1,
     "Teaching_Research_Expenses": 2,
     "Salary_Expenses": 3,
     "Marketing_Expenses": 4,
@@ -19,11 +20,19 @@ def load_panel(path: Path) -> pd.DataFrame:
         sheets["Dim_Institutions_YearCode"], on="Institution_Code"
     )
     panel = institutions[["Institution_YearCode", *KEY_COLUMNS]].copy()
-    panel["Institution_Name"] = panel["Institution_Name"].str.strip()
+    panel["Institution_Name"] = (
+        panel["Institution_Name"].str.replace('"', "", regex=False).str.split().str.join(" ")
+    )
 
     academy = sheets["Fact_Academy"][
-        ["Institution_YearCode", "Year", "Students", "First_Year_Students"]
-    ]
+        [
+            "Institution_YearCode",
+            "Year",
+            "Students",
+            "First_Year_Students",
+            "Number_of_Degree_Recipients",
+        ]
+    ].rename(columns={"Number_of_Degree_Recipients": "Degree_Recipients"})
     panel = panel.merge(academy, on="Institution_YearCode")
 
     panel = _add_values(

@@ -28,12 +28,34 @@ Output: `results/dea_results.xlsx`, with the three summary tables and the detail
 
 An institution is efficient when its score is 1.
 
+## Figures
+
+```
+python make_figures.py
+```
+
+The PNG files are written to `figures/` (generated, not versioned).
+
+| Folder | Content |
+|---|---|
+| `efficiency_over_time/` | Score of each institution from 2014 to 2023, one line per institution |
+| `efficiency_comparison/` | Grouped bars, start year against end year of each window |
+| `efficiency_by_year/` | Bars for a single year, reference institutions (score 1) in dark blue |
+| `peer_weights/` | Benchmark weights (lambdas): which institutions each one is compared with |
+| `effectiveness/` | Effectiveness scores and benchmark weights for each window |
+| `growth_ratios/` | Student and publication ratios by institution |
+| `correlation/` | Correlation of inputs and of outputs, for each group |
+
+Benchmark weights that sum to more than 1 are rescaled to sum to 1, as in `analysis_v1`. Weights below 0.005 are not shown.
+
 ## Code
 
 | File | Role |
 |---|---|
-| `run_analysis.py` | Entry point |
+| `run_analysis.py` | Computes the tables and writes the Excel file |
+| `make_figures.py` | Generates all figures |
 | `dea_pipeline/config.py` | Experiments, groups, years and windows |
 | `dea_pipeline/data.py` | Builds one institution-year table from the workbook |
 | `dea_pipeline/dea.py` | DEA runs and growth ratios |
 | `dea_pipeline/summary.py` | Summary statistics |
+| `dea_pipeline/plots.py` | Chart functions |

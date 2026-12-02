@@ -29,3 +29,21 @@ EXPERIMENTS = {
         ["First_Year_Students"],
     ),
 }
+
+CORRELATION_INPUTS = [
+    "Total_Expenses",
+    "Teaching_Research_Expenses",
+    "Marketing_Expenses",
+    "Salary_Expenses",
+    "Senior_Staff",
+    "Administrative_Staff",
+    "Gross_Area",
+]
+CORRELATION_OUTPUTS = [
+    "Students",
+    "First_Year_Students",
+    "Degree_Recipients",
+    "Income",
+    "Publications",
+    "Citations",
+]
