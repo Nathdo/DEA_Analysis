@@ -1,20 +1,9 @@
-# Environnements virtuels
 .venv/
-
-# Caches Python
-__pycache__/
-
-# macOS
-.DS_Store
-
-# Jupyter Notebook
-.ipynb_checkpoints/
-
-# Fichiers de données ou notebooks à ignorer
-Data.xlsx
-DEA.ipynb
-DEA.New.ipynb
-
-# Fichiers spécifiques au projet
-DEA/
 DEA_Analysis/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+.vscode/
+
+# scratch notebooks kept locally only
+analysis_v1/DEA.ipynb

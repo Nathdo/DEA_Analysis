@@ -10,7 +10,7 @@ from build import Year
 from build import data_expense_income, data_staff
 from experiments import Experience1, Experience2, Experience3, Experience4
 
-data = pd.read_excel('Data.xlsx', sheet_name = 'Fact_Academy')
+data = pd.read_excel('../data/AcaDataSnowSet2025.xlsx', sheet_name = 'Fact_Academy')
 data_original = data.copy()
 
 
@@ -37,9 +37,9 @@ admin_staff = data_staff(column_name = 'Administratif_Staff', staff_code = 4)
 
 #### Institute Data
 # Institution Type
-dim_institute = pd.read_excel('Data.xlsx', sheet_name = 'Dim_Institutions_YearCode')
+dim_institute = pd.read_excel('../data/AcaDataSnowSet2025.xlsx', sheet_name = 'Dim_Institutions_YearCode')
 # Institution Names 
-institute_name = pd.read_excel('Data.xlsx', sheet_name = 'Dim_Institutions')
+institute_name = pd.read_excel('../data/AcaDataSnowSet2025.xlsx', sheet_name = 'Dim_Institutions')
 institute_name = institute_name.drop(['InstitutionOpenAlex_ID'], axis = 1)
 final_institute = pd.merge(dim_institute, institute_name, on = ['Institution_Code'], how = 'inner')
 
@@ -64,7 +64,7 @@ teaching_reseach_expenses = data_expense_income(column_name = 'Teaching&Research
 # Senior Academic Staff
 senior_staff = data_staff(column_name = 'Senior_Staff', staff_code = 1)
 # Publications & Citations
-mention = pd.read_excel('Data.xlsx', sheet_name = 'OpenAlex_Data').drop(['InstitutionOpenAlex_ID', 'Site_code'], axis = 1)
+mention = pd.read_excel('../data/AcaDataSnowSet2025.xlsx', sheet_name = 'OpenAlex_Data').drop(['InstitutionOpenAlex_ID', 'Site_code'], axis = 1)
 
 
 exp2_2014 = Experience2(data = data_2014, teaching_reseach_expenses = teaching_reseach_expenses, senior_staff = senior_staff, mention = mention,
@@ -126,7 +126,7 @@ exp3_2024 = Experience3(data = data_2024, salary_expenses = salary_expenses, adm
 ## Experience 4 -  Infrastructure Efficiency
 
 ### Shetah Data
-shetah = pd.read_excel('Data.xlsx', sheet_name = 'Gross_Area')
+shetah = pd.read_excel('../data/AcaDataSnowSet2025.xlsx', sheet_name = 'Gross_Area')
 
 exp4_2014 = Experience4(data = data_2014, shetah = shetah, mention = mention, admin_staff = admin_staff, final_institute = final_institute)
 exp4_2015 = Experience4(data = data_2015, shetah = shetah, mention = mention, admin_staff = admin_staff, final_institute = final_institute)

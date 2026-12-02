@@ -3,22 +3,26 @@ from pathlib import Path
 
 import pandas as pd
 
-from dea_analysis import config
-from dea_analysis.data import load_panel
-from dea_analysis.dea import effectiveness_scores, efficiency_scores, growth_ratios
-from dea_analysis.summary import (
+from dea_pipeline import config
+from dea_pipeline.data import load_panel
+from dea_pipeline.dea import effectiveness_scores, efficiency_scores, growth_ratios
+from dea_pipeline.summary import (
     effectiveness_summary,
     efficiency_summary,
     ratio_summary,
 )
+
+HERE = Path(__file__).resolve().parent
+DEFAULT_DATA = HERE.parent / "data" / "AcaDataSnowSet2025.xlsx"
+DEFAULT_OUTPUT = HERE / "results" / "dea_results.xlsx"
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="DEA efficiency, effectiveness and growth ratios for Israeli institutions."
     )
-    parser.add_argument("--data", type=Path, default=Path("data/AcaDataSnowSet2025.xlsx"))
-    parser.add_argument("--output", type=Path, default=Path("results/dea_results.xlsx"))
+    parser.add_argument("--data", type=Path, default=DEFAULT_DATA)
+    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     args = parser.parse_args()
 
     panel = load_panel(args.data)
