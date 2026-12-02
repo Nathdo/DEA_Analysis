@@ -86,9 +86,8 @@ def peer_heatmap(weights: pd.DataFrame, title: str, path: Path) -> None:
     peers = visible.loc[:, (visible > 0).any(axis=0)]
     values = peers.to_numpy()
     labels = np.where(values > 0, np.char.mod("%.2f", values), "")
-    fig, ax = plt.subplots(
-        figsize=(1.2 * peers.shape[1] + 4, 0.5 * peers.shape[0] + 2)
-    )
+    width = max(1.2 * peers.shape[1] + 4, 0.16 * len(title) + 2)
+    fig, ax = plt.subplots(figsize=(width, 0.5 * peers.shape[0] + 2))
     sns.heatmap(
         peers,
         annot=labels,
